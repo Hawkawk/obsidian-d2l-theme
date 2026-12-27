@@ -1,0 +1,464 @@
+/* ==========================================================================
+   D2L for Obsidian
+   灵感来自《动手学深度学习》（Dive into Deep Learning）网站 https://zh.d2l.ai/ ，
+   把它的版式移植到 Obsidian。非官方作品，与原书作者无关。
+   https://github.com/Hawkawk/obsidian-d2l-theme （MIT）
+
+   · 浅色：字体、字号、行高、间距、颜色按网站实测值复刻。
+   · 深色：网站没有深色版，版式与浅色完全一致，配色按 Dark Reader 渲染网站的效果。
+
+   尺寸：网站正文 15px，1rem = 17px。这里全部换算成 Obsidian 正文字号的倍数，
+   正文字号设为 15 时与网站逐像素一致，设成别的字号则整体等比缩放。
+   字体：Source Sans 3 已内嵌（Copyright 2010-2020 Adobe，SIL OFL 1.1，
+   全文见 https://scripts.sil.org/OFL ）；中文用本机安装的 Noto Sans SC，
+   没装时退回苹方；代码用 JetBrains Mono。
+   ========================================================================== */
+
+/* @settings
+
+name: D2L 主题
+id: d2l-theme
+settings:
+    -
+        id: d2l-line-width
+        title: 正文行宽
+        description: 正文字号的倍数，网站为 59.5
+        type: variable-number-slider
+        default: 59.5
+        min: 40
+        max: 90
+        step: 0.5
+    -
+        id: d2l-letter-spacing
+        title: 正文字间距
+        description: 单位 em，网站为 0
+        type: variable-number-slider
+        default: 0
+        min: -0.02
+        max: 0.1
+        step: 0.01
+        format: em
+    -
+        id: d2l-nav-indent
+        title: 侧边栏每层缩进
+        description: 文件列表和大纲每深一层往右缩多少，Obsidian 默认 16
+        type: variable-number-slider
+        default: 8
+        min: 0
+        max: 20
+        step: 1
+        format: px
+
+*/
+
+/*__FONTS__*/
+
+/* ── 尺寸与字体 ─────────────────────────────────────────── */
+
+body {
+  --d2l-line-width: 59.5;
+  --d2l-letter-spacing: 0em;
+  --d2l-nav-indent: 8px;
+
+  /* 标题颜色故意用低优先级：snippet「莫兰迪标题颜色」开着时听它的，关掉则回到网站配色 */
+  --h1-color: var(--d2l-ink);
+  --h2-color: var(--d2l-ink);
+  --h3-color: var(--d2l-ink-soft);
+  --h4-color: var(--d2l-ink-soft);
+  --h5-color: var(--d2l-ink-soft);
+  --h6-color: var(--d2l-h6);
+}
+
+:root body:is(.theme-light, .theme-dark) {
+  --d2l-rem: calc(var(--font-text-size) * 1.13333);
+  --d2l-font: 'D2L Source Sans 3', 'Source Sans 3', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+  --font-interface-theme: var(--d2l-font);
+  --font-text-theme: var(--d2l-font);
+  --font-text: var(--d2l-font);
+  --font-monospace-theme: 'JetBrains Mono', ui-monospace, monospace;
+
+  --line-height-normal: 1.65;
+  --file-line-width: calc(var(--font-text-size) * var(--d2l-line-width));
+  --p-spacing: var(--d2l-rem);
+  --heading-spacing: calc(var(--d2l-rem) * 2);
+  --bold-modifier: 300;
+
+  --h1-size: calc(var(--d2l-rem) * 2.125);
+  --h2-size: calc(var(--d2l-rem) * 1.5);
+  --h3-size: calc(var(--d2l-rem) * 1.1875);
+  --h4-size: calc(var(--d2l-rem) * 1.0625);
+  --h5-size: var(--d2l-rem);
+  --h6-size: calc(var(--d2l-rem) * 0.9375);
+  --h1-weight: 600; --h2-weight: 600; --h3-weight: 600;
+  --h4-weight: 600; --h5-weight: 600; --h6-weight: 600;
+  --h1-line-height: 1.2; --h2-line-height: 1.2; --h3-line-height: 1.2;
+  --h4-line-height: 1.2; --h5-line-height: 1.2; --h6-line-height: 1.2;
+  --h1-letter-spacing: 0; --h2-letter-spacing: 0; --h3-letter-spacing: 0;
+  --h4-letter-spacing: 0; --h5-letter-spacing: 0; --h6-letter-spacing: 0;
+  --inline-title-margin-bottom: var(--d2l-rem);
+
+  --list-spacing: 0;
+  --list-marker-color: var(--text-normal);
+  --list-bullet-size: 0.36em;
+  --hr-thickness: 1px;
+
+  --blockquote-border-thickness: calc(var(--d2l-rem) * 0.25);
+  --blockquote-border-color: var(--d2l-quote-line);
+  --blockquote-color: var(--d2l-quote);
+  --blockquote-font-style: normal;
+
+  --link-decoration: none;
+  --link-external-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-decoration-hover: underline;
+
+  --code-size: calc(var(--font-text-size) * 0.83333);
+  --code-radius: 0;
+  --code-border-width: 1px;
+  --code-padding-x: calc(var(--font-text-size) * 0.6375);
+  --code-padding-y: calc(var(--font-text-size) * 0.496);
+  --code-inline-radius: 4px;
+  --code-inline-padding-x: 0.2em;
+  --code-inline-padding-y: 0.2em;
+
+  --table-text-size: 1em;
+  --table-header-size: 1em;
+  --table-header-weight: 700;
+  --table-header-color: var(--text-normal);
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-line-height: 1.65;
+  --table-border-color: var(--d2l-table-line);
+  --table-header-border-color: var(--d2l-table-line);
+
+  --callout-radius: calc(var(--d2l-rem) * 0.25);
+  --callout-padding: 0;
+  --callout-title-size: calc(var(--d2l-rem) * 0.9);
+  --callout-title-weight: 600;
+  --callout-title-color: var(--text-normal);
+  --callout-blend-mode: normal;
+
+  --nav-item-size: 14px;
+  --nav-item-color: var(--d2l-nav);
+  --nav-item-color-hover: var(--text-accent);
+  --nav-item-color-active: var(--text-accent);
+  --nav-item-color-selected: var(--text-accent);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-item-weight-active: 500;
+  --nav-item-radius: 0;
+  --nav-indentation-guide-width: 0px;
+  --nav-item-children-margin-start: var(--d2l-nav-indent);
+  --nav-item-children-padding-start: 0px;
+}
+
+/* ── 颜色 ──────────────────────────────────────────────── */
+
+:root body.theme-light {
+  --accent-h: 210; --accent-s: 79%; --accent-l: 46%;
+  --color-accent: #1976D2;
+  --d2l-blue: #2196F3;
+  --d2l-ink: #15181C;
+  --d2l-ink-soft: #2C2F33;
+  --d2l-h6: #2C2F33;
+  --d2l-number: #737E90;
+  --d2l-nav: #595959;
+  --d2l-title-line: #BBDEFB;
+  --d2l-code-line: #BBDEFB;
+  --d2l-quote: #737E90;
+  --d2l-quote-line: #E9ECEF;
+  --d2l-table-line: #D8D9DB;
+  --d2l-table-head-line: #9DA0A4;
+  --d2l-callout-tint: 10%;
+
+  --background-primary: #FFFFFF;
+  --background-primary-alt: #F5F7FA;
+  --background-secondary: #FFFFFF;
+  --background-secondary-alt: #FFFFFF;
+  --background-modifier-border: #E7E9EC;
+  --background-modifier-border-hover: #D8D9DB;
+  --background-modifier-border-focus: #BBDEFB;
+  --titlebar-background: #FFFFFF;
+  --titlebar-background-focused: #FFFFFF;
+  --tab-container-background: #FFFFFF;
+  --divider-color: #E7E9EC;
+  --hr-color: #E7E9EC;
+
+  --text-normal: #3A4049;
+  --text-muted: #6A717B;
+  --text-faint: #A1A6AE;
+  --text-accent: #1976D2;
+  --text-accent-hover: #2196F3;
+  --interactive-accent: #1976D2;
+  --interactive-accent-hover: #2196F3;
+  --text-selection: #BBDEFB99;
+  --text-highlight-bg: #FFE3D1;
+
+  --code-background: #F5F7FA;
+  --code-border-color: #E9ECEFA6;
+  --code-normal: #003B4F;
+  --code-keyword: #003B4F;
+  --code-function: #003B4F;
+  --code-string: #20794D;
+  --code-comment: #5E5E5E;
+  --code-operator: #5E5E5E;
+  --code-punctuation: #003B4F;
+  --code-value: #AD0000;
+  --code-property: #657422;
+  --code-tag: #4758AB;
+  --code-important: #AD0000;
+  --d2l-inline-code: #7D12BA;
+}
+
+:root body.theme-dark {
+  /* 取自 Dark Reader 渲染的 d2l 网站截图（已从 Display P3 换算成 sRGB）；
+     截图里没出现的颜色按同一换算规则推出：Dark Reader 默认配色 → 对比度 110%、灰度 25%。 */
+  --color-base-00: #0E1011; --color-base-05: #0E1011; --color-base-10: #131516;
+  --color-base-20: #131516; --color-base-25: #1B1E1F; --color-base-30: #25292A;
+  --color-base-35: #303436; --color-base-40: #474C4F; --color-base-50: #787269;
+  --color-base-60: #8C867C; --color-base-70: #A19A90; --color-base-100: #C4BFB8;
+
+  --accent-h: 207; --accent-s: 66%; --accent-l: 63%;
+  --color-accent: #62A7DF;
+  --d2l-blue: #135890;
+  --d2l-ink: #E0DEDA;
+  --d2l-ink-soft: #CBC9C6;
+  --d2l-h6: #A19A90;
+  --d2l-number: #999287;
+  --d2l-nav: #B3ADA5;
+  --d2l-title-line: #093A64;
+  --d2l-code-line: #093A64;
+  --d2l-quote: #999287;
+  --d2l-quote-line: #2F3334;
+  --d2l-table-line: #35383B;
+  --d2l-table-head-line: #474C4F;
+  --d2l-callout-tint: 12%;
+
+  --background-primary: #0E1011;
+  --background-primary-alt: #131516;
+  --background-secondary: #0E1011;
+  --background-secondary-alt: #0E1011;
+  --background-modifier-border: #25292A;
+  --background-modifier-border-hover: #303436;
+  --background-modifier-border-focus: #135890;
+  --titlebar-background: #0E1011;
+  --titlebar-background-focused: #0E1011;
+  --tab-container-background: #0E1011;
+  --divider-color: #25292A;
+  --hr-color: #303436;
+
+  --text-normal: #C4BFB8;
+  --text-muted: #A19A90;
+  --text-faint: #787269;
+  --text-accent: #62A7DF;
+  --text-accent-hover: #8CC0E8;
+  --interactive-accent: #1B5895;
+  --interactive-accent-hover: #2269AC;
+  --text-on-accent: #F1EFEC;
+  --text-selection: #62A7DF40;
+  --text-highlight-bg: #5C2A10;
+
+  --code-background: #131516;
+  --code-border-color: #25292A;
+  --code-normal: #D5D3CD;
+  --code-keyword: #D5D3CD;
+  --code-function: #D5D3CD;
+  --code-string: #95E1BB;
+  --code-comment: #A19A90;
+  --code-operator: #B0A9A1;
+  --code-punctuation: #D5D3CD;
+  --code-value: #DC5858;
+  --code-property: #D5E39C;
+  --code-tag: #74D8FA;
+  --code-important: #DC5858;
+  --d2l-inline-code: #A653D6;
+}
+
+/* ── 正文 ──────────────────────────────────────────────── */
+
+body .markdown-preview-view.markdown-preview-view,
+body .markdown-source-view.mod-cm6 .cm-scroller .cm-content {
+  letter-spacing: var(--d2l-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+}
+body .markdown-source-view.mod-cm6 .cm-scroller { -webkit-font-smoothing: antialiased; }
+
+/* 网站的间距都加在元素下方，上方为 0 */
+body .markdown-rendered.markdown-rendered :is(p, ul, ol, pre, table, blockquote) { margin-block-start: 0; }
+body .markdown-rendered.markdown-rendered :is(p, ul, ol, blockquote) { margin-block-end: var(--d2l-rem); }
+body .markdown-rendered.markdown-rendered li :is(ul, ol) { margin-block-end: 0; }
+body .markdown-rendered.markdown-rendered li > p:last-of-type { margin-block-end: 0; }
+body .markdown-rendered.markdown-rendered :is(ul, ol) > li { margin-inline-start: calc(var(--d2l-rem) * 2); }
+body .markdown-rendered.markdown-rendered img { vertical-align: middle; }
+body .markdown-preview-view.markdown-preview-view .el-p > p:has(> :is(img, .image-embed):only-child) { text-align: center; }
+
+/* 网站的外链不带小图标 */
+body .markdown-rendered .external-link.external-link,
+body .markdown-source-view.mod-cm6 .external-link.external-link { background-image: none; padding-inline-end: 0; }
+
+/* 编辑视图的圆点离文字太近，只挪圆点，不影响文字对齐 */
+body .markdown-source-view.mod-cm6 .cm-formatting-list .list-bullet::after { translate: -0.25em 0; }
+
+/* ── 标题 ──────────────────────────────────────────────── */
+
+/* 笔记标题与 H1：底部一条浅蓝粗线 */
+body .inline-title.inline-title:not([data-level]) {
+  letter-spacing: 0;
+  padding-bottom: calc(var(--d2l-rem) * 0.3);
+  border-bottom: 2px solid var(--d2l-title-line);
+}
+
+body .markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered h1:not(.embedded-note-title) {
+  margin-block: calc(var(--d2l-rem) * 2) var(--d2l-rem);
+  padding-bottom: calc(var(--d2l-rem) * 0.3);
+  border-bottom: 2px solid var(--d2l-title-line);
+}
+body .markdown-rendered.markdown-rendered.markdown-rendered h2 {
+  margin-block: calc(var(--d2l-rem) * 2) var(--d2l-rem);
+  padding-bottom: calc(var(--d2l-rem) * 0.5);
+  border-bottom: 1px solid var(--hr-color);
+}
+body .markdown-rendered.markdown-rendered.markdown-rendered :is(h3, h4, h5, h6) {
+  margin-block: calc(var(--d2l-rem) * 1.5) calc(var(--d2l-rem) * 0.5);
+}
+body .markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered.markdown-rendered .mod-header + div > h1:first-child,
+body .markdown-rendered.markdown-rendered.markdown-rendered .mod-header + div > :is(h2, h3, h4, h5, h6):first-child { margin-block-start: 0; }
+
+/* 编辑视图：标题前后通常各有一个空行，已经占去一部分间距 */
+body .markdown-source-view.mod-cm6 .cm-line.HyperMD-header.HyperMD-header-1 {
+  padding-top: calc(var(--d2l-rem) * 0.55);
+  padding-bottom: calc(var(--d2l-rem) * 0.3);
+  border-bottom: 2px solid var(--d2l-title-line);
+}
+body .markdown-source-view.mod-cm6 .cm-line.HyperMD-header.HyperMD-header-2 {
+  padding-top: calc(var(--d2l-rem) * 0.55);
+  padding-bottom: calc(var(--d2l-rem) * 0.5);
+  border-bottom: 1px solid var(--hr-color);
+}
+body .markdown-source-view.mod-cm6 .cm-line.HyperMD-header:is(.HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  padding-top: calc(var(--d2l-rem) * 0.25);
+  padding-bottom: 0;
+}
+
+/* 标题编号（Section Numbering 插件生成）：灰色，不跟随标题颜色 */
+body { --section-numbering-color: var(--d2l-number); }
+body .section-numbering-number.section-numbering-number { color: var(--d2l-number); }
+
+/* 标题里的行内代码跟标题一样大 */
+body .markdown-rendered.markdown-rendered :is(h1, h2, h3, h4, h5, h6) code,
+body .cm-s-obsidian .HyperMD-header span.cm-inline-code.cm-inline-code { font-size: inherit; }
+
+/* ── 引用 ──────────────────────────────────────────────── */
+
+body .markdown-rendered.markdown-rendered.markdown-rendered blockquote {
+  margin-inline: 0;
+  margin-block: 0 var(--d2l-rem);
+  padding: calc(var(--d2l-rem) * 0.586) calc(var(--d2l-rem) * 1.5) calc(var(--d2l-rem) * 0.586) var(--d2l-rem);
+}
+body .markdown-rendered.markdown-rendered blockquote > :last-child { margin-block-end: 0; }
+body .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote { color: var(--blockquote-color); }
+
+/* ── 代码 ──────────────────────────────────────────────── */
+
+body .markdown-rendered :not(pre) > code,
+body .cm-s-obsidian span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code) { color: var(--d2l-inline-code); }
+
+body .markdown-rendered.markdown-rendered pre {
+  margin-block: 0 var(--d2l-rem);
+  line-height: 1.6;
+  font-size: var(--code-size);
+  border-inline-start: 3px solid var(--d2l-code-line);
+}
+body .markdown-rendered.markdown-rendered pre code { line-height: 1.6; }
+body .cm-s-obsidian .cm-line.HyperMD-codeblock { line-height: 1.6; }
+body .cm-s-obsidian div.HyperMD-codeblock-bg.HyperMD-codeblock-bg { border-left: 3px solid var(--d2l-code-line); }
+body .token.keyword, body .cm-s-obsidian .HyperMD-codeblock .cm-keyword { font-weight: 700; }
+body .token.boolean, body .cm-s-obsidian .HyperMD-codeblock :is(.cm-variable, .cm-variable-2, .cm-variable-3, .cm-def, .cm-property) { color: var(--code-normal); }
+body .markdown-rendered.markdown-rendered button.copy-code-button { top: 0; inset-inline-end: 0; }
+
+/* ── 表格：宽度跟内容走，只留行间分割线，表格和文字都居中 ─ */
+
+body .markdown-preview-view.markdown-rendered.markdown-rendered table:not(.calendar) {
+  margin-block: calc(var(--d2l-rem) * 0.5) var(--d2l-rem);
+  margin-inline: auto;
+}
+/* 编辑视图：居中的是外层容器，增删行列的按钮才会跟着表格走 */
+body .markdown-source-view.mod-cm6 .cm-table-widget.cm-table-widget .table-wrapper { margin-inline: auto; }
+body :is(.markdown-rendered.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) {
+  border-collapse: collapse;
+  border: none;
+}
+body :is(.markdown-rendered.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) thead { background-color: transparent; }
+body :is(.markdown-rendered.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) :is(th, td) {
+  padding: calc(var(--d2l-rem) * 0.5);
+  line-height: 1.65;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--d2l-table-line);
+}
+body :is(.markdown-rendered.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) thead th {
+  text-transform: none;
+  vertical-align: bottom;
+  border-bottom-color: var(--d2l-table-head-line);
+}
+/* 最后一行下面不画线 */
+body :is(.markdown-rendered.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar) tbody tr:last-child td { border-bottom: none; }
+/* 用 :--- 或 ---: 指定过对齐的列照旧 */
+body :is(.markdown-rendered.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) table:not(.calendar, .dataview) :is(th, td):not([align]) { text-align: center; }
+
+/* 编辑视图的单元格自带内层边距，外层归零 */
+body .markdown-source-view.mod-cm6 .cm-table-widget.cm-table-widget table:not(.calendar) :is(th, td) { padding: 0; }
+body .markdown-source-view.mod-cm6 .cm-table-widget.cm-table-widget .table-cell-wrapper { padding: calc(var(--d2l-rem) * 0.5); }
+
+/* ── Callout：左侧色条 + 浅色标题栏 ─────────────────────── */
+
+body.theme-light { --d2l-note: #2196F3; --d2l-tip: #3FB618; --d2l-warning: #FF7518; --d2l-caution: #F0AD4E; --d2l-important: #FF0039; --d2l-example: #9954BB; --d2l-neutral: #6C757D; }
+body.theme-dark { --d2l-note: #62A7DF; --d2l-tip: #6BB84F; --d2l-warning: #D97F42; --d2l-caution: #D0A055; --d2l-important: #DC5858; --d2l-example: #A97FC4; --d2l-neutral: #A19A90; }
+/* 深色：图标用亮色，左侧色条压暗，和网站标题线的深蓝一致 */
+body.theme-dark .callout.callout.callout { border-inline-start-color: color-mix(in srgb, var(--callout-color) 55%, var(--background-primary)); }
+
+body .callout.callout { --callout-color: var(--d2l-note); }
+body .callout.callout:is([data-callout=tip], [data-callout=hint], [data-callout=success], [data-callout=check], [data-callout=done]) { --callout-color: var(--d2l-tip); }
+body .callout.callout:is([data-callout=warning], [data-callout=attention], [data-callout=question], [data-callout=help], [data-callout=faq]) { --callout-color: var(--d2l-warning); }
+body .callout.callout[data-callout=caution] { --callout-color: var(--d2l-caution); }
+body .callout.callout:is([data-callout=important], [data-callout=danger], [data-callout=error], [data-callout=bug], [data-callout=failure], [data-callout=fail], [data-callout=missing]) { --callout-color: var(--d2l-important); }
+body .callout.callout[data-callout=example] { --callout-color: var(--d2l-example); }
+body .callout.callout:is([data-callout=quote], [data-callout=cite]) { --callout-color: var(--d2l-neutral); }
+
+body .callout.callout {
+  margin-block: calc(var(--d2l-rem) * 1.25);
+  background-color: transparent;
+  border: 1px solid var(--background-modifier-border);
+  border-inline-start: 5px solid var(--callout-color);
+}
+body .callout.callout > .callout-title {
+  padding: 0.35em 0.6em;
+  line-height: 1.65;
+  align-items: center;
+  background-color: color-mix(in srgb, var(--callout-color) var(--d2l-callout-tint), transparent);
+}
+body .callout.callout > .callout-content {
+  padding: calc(var(--d2l-rem) * 0.5) 0.6em;
+  font-size: calc(var(--d2l-rem) * 0.9);
+}
+body .callout.callout > .callout-content > :first-child { margin-block-start: 0; }
+body .callout.callout > .callout-content > :last-child { margin-block-end: 0; }
+
+/* 编辑视图里 callout 前后已有空行 */
+body .markdown-source-view.mod-cm6 .cm-callout .callout.callout:not(.callout .callout) { margin-block: 0; }
+
+/* ── 侧边栏 ────────────────────────────────────────────── */
+
+/* 文件列表：文件夹像“章”，当前文件蓝字加左侧蓝条 */
+body .nav-folder-title.tree-item-self { font-weight: 600; color: var(--d2l-ink); }
+body .nav-file-title.tree-item-self.is-active { box-shadow: inset 3px 0 0 var(--d2l-blue); }
+
+/* 收窄列表两侧留白，把宽度让给文件名 */
+body .nav-files-container.nav-files-container { padding-inline: 4px; }
+
+/* 大纲：左侧一条细线 */
+body .workspace-leaf-content[data-type=outline] .view-content > div > .tree-item,
+body .workspace-leaf-content[data-type=outline] .view-content > .tree-item { border-inline-start: 1px solid var(--background-modifier-border); }
+
+body .workspace-tab-header.is-active .workspace-tab-header-inner-title { color: var(--text-accent); font-weight: 600; }
