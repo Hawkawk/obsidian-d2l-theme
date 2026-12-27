@@ -44,7 +44,7 @@ Callout：
 
 ### 手动安装
 
-需要的文件都在仓库里，点 [下载 ZIP](https://github.com/Hawkawk/obsidian-d2l-theme/archive/refs/heads/main.zip)（约 20 MB）并解压。下面的 `.obsidian` 是笔记库里的隐藏文件夹。
+需要的文件都在仓库里，点 [下载 ZIP](https://github.com/Hawkawk/obsidian-d2l-theme/archive/refs/heads/main.zip)（约 13 MB）并解压。下面的 `.obsidian` 是笔记库里的隐藏文件夹。
 
 1. **主题**：把 `theme.css` 和 `manifest.json` 放进 `.obsidian/themes/D2L/`（没有就新建），再到“设置 → 外观”里选择主题 **D2L**。
 2. **字体**：安装 `assets/fonts/` 里的 Noto Sans SC（中文）和 JetBrains Mono（代码）。不装时会改用系统自带的字体。西文字体已内嵌在主题里。
