@@ -44,34 +44,18 @@ Callout：
 
 ### 手动安装
 
-1. 下载 [theme.css](theme.css) 和 [manifest.json](manifest.json)，放进笔记库的 `.obsidian/themes/D2L/` 文件夹（没有就新建）。
-2. 打开 Obsidian 的“设置 → 外观”，在“主题”里选择 **D2L**。
+需要的文件都在仓库里，点 [下载 ZIP](https://github.com/Hawkawk/obsidian-d2l-theme/archive/refs/heads/main.zip)（约 20 MB）并解压。下面的 `.obsidian` 是笔记库里的隐藏文件夹。
 
-也可以在笔记库根目录用 git 安装：
+1. **主题**：把 `theme.css` 和 `manifest.json` 放进 `.obsidian/themes/D2L/`（没有就新建），再到“设置 → 外观”里选择主题 **D2L**。
+2. **字体**：安装 `assets/fonts/` 里的 Noto Sans SC（中文）和 JetBrains Mono（代码）。不装时会改用系统自带的字体。西文字体已内嵌在主题里。
+3. **蓝色标题**：把 `snippets/莫兰迪标题颜色.css` 放进 `.obsidian/snippets/`，再到“设置 → 外观 → CSS 代码片段”里启用。只在深色模式生效；不启用时，标题是接近白色的浅灰。
+4. **标题编号**：把 `assets/plugins/section-numbering` 文件夹放进 `.obsidian/plugins/`，重启 Obsidian 后在“第三方插件”里启用。编号只显示，不写入笔记。
 
-```bash
-git clone https://github.com/Hawkawk/obsidian-d2l-theme.git .obsidian/themes/D2L
-```
-
-### 字体
-
-西文字体 Source Sans 3 已内嵌，不用另装。下面两种字体装在系统里，效果才会和截图一致：
-
-- 中文：[Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC)，没装时使用系统自带的中文字体，如苹方、微软雅黑
-- 代码：[JetBrains Mono](https://www.jetbrains.com/lp/mono/)，没装时使用系统等宽字体
-
-正文字号设为 15 时，尺寸与网站一致；设成其他字号会等比缩放。
-
-### 做出截图里的深色效果
-
-深色截图里的蓝色标题和标题编号不是主题自带的，需要另外打开：
-
-- **蓝色标题**：把 [snippets/莫兰迪标题颜色.css](snippets/莫兰迪标题颜色.css) 放进 `.obsidian/snippets/`，再到“设置 → 外观 → CSS 代码片段”里启用。不启用时，标题是接近白色的浅灰。
-- **标题编号**：安装社区插件 [Section Numbering](https://github.com/perezamadorluisenrique-gif/section-numbering)，主题会把编号显示成灰色。
+只做第 1 步就能用，做完四步就是首图的效果。正文字号设为 15 时，尺寸与网站一致；设成其他字号会等比缩放。
 
 ## 可调选项
 
-安装 [Style Settings](https://github.com/community-archive/obsidian-style-settings) 插件后，可以调整：
+用 Style Settings 插件可以调整下面几项。把 `assets/plugins/obsidian-style-settings` 文件夹放进 `.obsidian/plugins/` 并启用即可。
 
 | 选项 | 默认值 |
 | --- | --- |
@@ -93,4 +77,5 @@ python3 build.py /path/to/vault
 
 - 主题代码：[MIT](LICENSE)
 - 内嵌字体 Source Sans 3：Copyright 2010-2020 Adobe，[SIL Open Font License 1.1](fonts/OFL.txt)
+- `assets/` 里的字体和插件：来自各自的官方发布，来源和许可证见 [assets/README.md](assets/README.md)
 - 截图中的示例文字和代码：部分改编自《动手学深度学习》，原书文字采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，示例代码采用[修改版 MIT](https://github.com/smolix/d2l-neu/blob/main/LICENSE-SAMPLECODE)。含有这些文字的截图同样按 CC BY-SA 4.0 提供。

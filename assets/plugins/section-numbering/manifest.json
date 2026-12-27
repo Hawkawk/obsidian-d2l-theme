@@ -1,0 +1,10 @@
+{
+  "id": "section-numbering",
+  "name": "Section Numbering",
+  "version": "0.14.2",
+  "minAppVersion": "1.4.4",
+  "description": "Number your headings (1, 1.1, 1.2) and keep them right when you move sections. Links keep working, and your notes can stay untouched.",
+  "author": "Siulved54",
+  "authorUrl": "https://github.com/perezamadorluisenrique-gif",
+  "isDesktopOnly": false
+}

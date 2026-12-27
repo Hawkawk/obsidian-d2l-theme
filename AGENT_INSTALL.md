@@ -1,8 +1,8 @@
 # 给 AI agent 的安装说明
 
-你正在帮用户在本机的 Obsidian 里安装并启用 D2L 主题。默认做完第 1～4 步，第 5 步先问用户。
+你正在帮用户在本机的 Obsidian 里安装并启用 D2L 主题。需要的文件都在这个仓库里。
 
-只改下面提到的文件，不要动用户的笔记，也不要删除其他主题、插件或代码片段。
+只改下面提到的文件，不要动用户的笔记，也不要删除其他主题、插件或代码片段。覆盖或修改任何已有文件前，先备份到笔记库以外的地方。
 
 ## 1. 找到笔记库
 
@@ -12,50 +12,68 @@
 - Windows：`%APPDATA%\obsidian\obsidian.json`
 - Linux：`~/.config/obsidian/obsidian.json`（Flatpak 版在 `~/.var/app/md.obsidian.Obsidian/config/obsidian/obsidian.json`）
 
-只有一个就直接用；有多个就列出来让用户选；找不到就问用户路径。
+只有一个就直接用；有多个就让用户选；找不到就问用户路径。
 
 下文的 `<vault>` 指选定的笔记库。配置文件夹默认是 `<vault>/.obsidian`，如果不存在，先问用户，不要自己新建。
 
-## 2. 下载主题
+## 2. 一次问清楚
 
-把下面两个文件下载到 `<vault>/.obsidian/themes/D2L/`（文件夹名必须是 `D2L`）：
+主题和蓝色标题样式默认安装。下面几项一次性问用户要哪些：
 
-- https://raw.githubusercontent.com/Hawkawk/obsidian-d2l-theme/main/theme.css
-- https://raw.githubusercontent.com/Hawkawk/obsidian-d2l-theme/main/manifest.json
+- **字体**：Noto Sans SC（中文）和 JetBrains Mono（代码），装到系统里，效果才会和截图一致。
+- **Section Numbering 插件**：给标题显示灰色编号，不改笔记内容。
+- **Style Settings 插件**：可以调行宽、字间距和侧边栏缩进。
+- **深色模式**：仓库首图是深色效果。如果用户现在不是深色，问要不要切换。
 
-如果已经有同名文件，先备份到笔记库以外的地方，再覆盖。
+两个插件是第三方代码，用户同意后再装。
 
-下载后检查：`theme.css` 约 250 KB，开头有 `D2L for Obsidian`；`manifest.json` 是合法 JSON，`name` 为 `D2L`。不符合就停下来告诉用户。
+如果 Obsidian 正在运行，同时请用户自己退出，不要强制结束进程。确认已退出后再继续。
 
-## 3. 下载蓝色标题样式
+## 3. 下载仓库
 
-这是仓库首图里的标题颜色，只在深色模式生效。保存为 `<vault>/.obsidian/snippets/莫兰迪标题颜色.css`，已有同名文件时同样先备份：
+下载到系统临时目录，不要放进笔记库：
 
-- https://raw.githubusercontent.com/Hawkawk/obsidian-d2l-theme/main/snippets/%E8%8E%AB%E5%85%B0%E8%BF%AA%E6%A0%87%E9%A2%98%E9%A2%9C%E8%89%B2.css
+```bash
+git clone --depth 1 https://github.com/Hawkawk/obsidian-d2l-theme.git
+```
 
-## 4. 启用
+没有 git 就下载并解压 https://github.com/Hawkawk/obsidian-d2l-theme/archive/refs/heads/main.zip 。下文的 `<repo>` 指这个文件夹，大小约 20 MB。
 
-先检查 Obsidian 是否在运行。如果在运行，请用户自己退出，不要强制结束进程，等用户确认后再继续。
+## 4. 复制文件
 
-然后备份 `<vault>/.obsidian/appearance.json`（没有就新建一个），用 JSON 解析的方式修改，保留其他所有字段：
+| 从 `<repo>` 复制 | 到 | 条件 |
+| --- | --- | --- |
+| `theme.css`、`manifest.json` | `<vault>/.obsidian/themes/D2L/` | 必装 |
+| `snippets/莫兰迪标题颜色.css` | `<vault>/.obsidian/snippets/` | 必装 |
+| `assets/plugins/section-numbering/` 整个文件夹 | `<vault>/.obsidian/plugins/section-numbering/` | 用户选了 |
+| `assets/plugins/obsidian-style-settings/` 整个文件夹 | `<vault>/.obsidian/plugins/obsidian-style-settings/` | 用户选了 |
+
+主题文件夹名必须是 `D2L`。如果某个插件用户已经装过，就跳过复制，保留原来的版本和设置。
+
+用户选了字体时，先检查系统里有没有，已有的跳过。字体文件是 `assets/fonts/` 下的三个 `.ttf`：
+
+- macOS：复制到 `~/Library/Fonts/`。
+- Linux：复制到 `~/.local/share/fonts/`，然后运行 `fc-cache -f`。
+- Windows：打开字体所在的文件夹，请用户选中这三个文件，右键选择“安装”。
+
+## 5. 启用
+
+用 JSON 解析的方式修改，保留原有内容，改完重新读取确认是合法 JSON。文件不存在就新建。
+
+`<vault>/.obsidian/appearance.json`：
 
 - `cssTheme` 设为 `"D2L"`。
-- `enabledCssSnippets` 数组里加入 `"莫兰迪标题颜色"`，保留原有的项，不要重复添加。
-- `theme` 保持不变。它控制深浅色：`"obsidian"` 是深色，`"moonstone"` 是浅色，`"system"` 是跟随系统。如果现在不是深色，告诉用户首图是深色效果，问要不要切换。
+- `enabledCssSnippets` 数组里加入 `"莫兰迪标题颜色"`，不要重复添加。
+- 用户同意切换深色时，`theme` 设为 `"obsidian"`；否则不动这个字段。
 
-改完重新读取一遍，确认是合法 JSON 且内容正确。
+`<vault>/.obsidian/community-plugins.json`（内容是一个数组，装了插件才改）：
 
-## 5. 可选项（逐项问用户）
-
-- **字体**：西文字体已内嵌在主题里。要和截图一致，还需要在系统里安装 Noto Sans SC（中文）和 JetBrains Mono（代码），已经装了就跳过。
-  - macOS 有 Homebrew 时：`brew install --cask font-noto-sans-sc font-jetbrains-mono`
-  - 其他情况从官方页面下载：[Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC)、[JetBrains Mono](https://www.jetbrains.com/lp/mono/)
-- **标题自动编号**：社区插件 Section Numbering。请用户打开 `obsidian://show-plugin?id=section-numbering` 自己安装并启用。
-- **调整行宽、字间距和侧边栏缩进**：社区插件 Style Settings。请用户打开 `obsidian://show-plugin?id=obsidian-style-settings` 自己安装并启用。
-- **正文字号**：设为 15 时尺寸与原网站一致，在“设置 → 外观”里调。
+- 加入对应的插件 ID：`"section-numbering"`、`"obsidian-style-settings"`，不要重复添加。
 
 ## 6. 向用户汇报
 
 - 装到了哪个笔记库，新增和修改了哪些文件，备份放在哪里。
-- 请用户打开 Obsidian 看效果。如果没有生效，到“设置 → 外观”里手动选择主题 D2L，并打开“莫兰迪标题颜色”代码片段。
+- 请用户打开 Obsidian 看效果。主题没生效时，到“设置 → 外观”里手动选择 D2L，并打开“莫兰迪标题颜色”代码片段。
+- 装了插件但没生效时，到“设置 → 第三方插件”里关闭安全模式，再启用插件。这一步只能由用户在 Obsidian 里操作。
+- 正文字号设为 15 时，尺寸与原网站一致，可以在“设置 → 外观”里调。
 - 怎么恢复：退出 Obsidian，用备份还原改过的文件，再删除这次新增的文件。
