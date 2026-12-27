@@ -34,6 +34,16 @@ Callout：
 
 需要 Obsidian 1.8.0 或更高版本。
 
+### 让 AI agent 安装
+
+把这句话发给能读写本机文件的 agent（如 Claude Code、Codex）：
+
+```text
+帮我安装 Obsidian 的 D2L 主题，按这份说明操作：https://raw.githubusercontent.com/Hawkawk/obsidian-d2l-theme/main/AGENT_INSTALL.md
+```
+
+### 手动安装
+
 1. 下载 [theme.css](theme.css) 和 [manifest.json](manifest.json)，放进笔记库的 `.obsidian/themes/D2L/` 文件夹（没有就新建）。
 2. 打开 Obsidian 的“设置 → 外观”，在“主题”里选择 **D2L**。
 
